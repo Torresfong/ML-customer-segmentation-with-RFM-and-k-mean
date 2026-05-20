@@ -479,3 +479,222 @@ Sales          0
 2026-05-17 23:28:51 - src.feature_engineering - INFO -     Customer ID: 12346 | Recency: 5.790 | Frequency: 0.693 | Monetary: 11.254
 2026-05-17 23:28:51 - src.feature_engineering - INFO -     Customer ID: 12347 | Recency: 1.099 | Frequency: 2.079 | Monetary: 8.369
 2026-05-17 23:28:51 - src.feature_engineering - INFO -     Customer ID: 12348 | Recency: 4.331 | Frequency: 1.609 | Monetary: 7.271
+2026-05-20 14:59:33 - src.logger - INFO - Logger initialised
+2026-05-20 14:59:33 - src.logger - INFO -   Level    : INFO
+2026-05-20 14:59:33 - src.logger - INFO -   Log file : C:\Desktop\Online retail UnsML k-mean analysis\logs/pipeline.log
+2026-05-20 14:59:33 - src.logger - INFO -   Terminal : colour enabled
+2026-05-20 14:59:33 - src.logger - INFO -   Rotation : 5MB × 3 backups
+2026-05-20 14:59:33 - src.logger - INFO - ============================================================
+2026-05-20 14:59:33 - root - INFO - Logger test started
+2026-05-20 14:59:33 - root - INFO - INFO — normal pipeline progress
+2026-05-20 14:59:33 - root - WARNING - WARNING — something unexpected
+2026-05-20 14:59:33 - root - ERROR - ERROR — something broke
+2026-05-20 14:59:33 - root - INFO -  STEP 1/3: Loading data
+2026-05-20 14:59:33 - root - INFO -  STEP 2/3: Training model
+2026-05-20 14:59:33 - root - INFO -  STEP 3/3: Saving outputs
+2026-05-20 14:59:33 - root - INFO -  Logger test complete
+2026-05-20 14:59:33 - root - INFO -  STEP 1/5: loading data
+2026-05-20 14:59:33 - src.data_loader - INFO - Data ingestion start
+2026-05-20 14:59:33 - src.data_loader - INFO - Source: C:\Desktop\Online retail UnsML k-mean analysis\data\raw data\online_retail_II.csv
+2026-05-20 14:59:33 - src.data_loader - INFO - Encoding : utf-8-sig
+2026-05-20 14:59:33 - src.data_loader - INFO - Data validation
+2026-05-20 14:59:33 - src.data_loader - INFO - Parsing InvoiceDate with format %d/%m/%Y %H:%M
+2026-05-20 14:59:33 - src.data_loader - INFO - After date parsing: 541910 rows remain (0 dropped)
+2026-05-20 14:59:33 - src.data_loader - INFO - Filtering invoice prefixes: ['C', 'A']
+2026-05-20 14:59:33 - src.data_loader - INFO - Removed 9291 rows with invalid invoice prefixes 
+2026-05-20 14:59:33 - src.data_loader - INFO -  Filtering invalid stockcode; ['POST', 'DOT', 'C2', 'DCGS', 'S', 'M', 'm', 'D']
+2026-05-20 14:59:33 - src.data_loader - INFO - Removed 2312 rows with invalid stockcodes
+2026-05-20 14:59:33 - src.data_loader - INFO - removing null Customer ID
+2026-05-20 14:59:33 - src.data_loader - INFO -  Removed 133921 rows with null Customer ID
+2026-05-20 14:59:33 - src.data_loader - INFO -  Remove non positive Quantity 
+2026-05-20 14:59:33 - src.data_loader - INFO - Removed 0 rows with Quantity <= 0 
+2026-05-20 14:59:33 - src.data_loader - INFO -  Filter non positive Price
+2026-05-20 14:59:33 - src.data_loader - INFO - Removed 34 rows with Price <= 0 
+2026-05-20 14:59:33 - src.data_loader - INFO - Remove duplicate rows
+2026-05-20 14:59:34 - src.data_loader - INFO - Removed 5187 exact duplicate rows
+2026-05-20 14:59:34 - src.data_loader - INFO -  standardise Customer ID format
+2026-05-20 14:59:34 - src.data_loader - INFO - Customer ID standardised to clean string format
+2026-05-20 14:59:34 - src.data_loader - INFO - Computing Sales = Quantity × Price...
+2026-05-20 14:59:34 - src.data_loader - INFO - Sales column created — 
+2026-05-20 14:59:34 - src.data_loader - INFO - Sales guard passed — all Sales values are positive
+2026-05-20 14:59:34 - src.data_loader - INFO - Data loading complete
+2026-05-20 14:59:34 - root - INFO - Running post-load sanity check
+2026-05-20 14:59:34 - root - INFO -   Shape            : (391165, 9)
+2026-05-20 14:59:34 - root - INFO -   Columns          : ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Price', 'Customer ID', 'Country', 'Sales']
+2026-05-20 14:59:34 - root - INFO -   Dtypes           :
+Invoice                   str
+StockCode                 str
+Description               str
+Quantity                int64
+InvoiceDate    datetime64[us]
+Price                 float64
+Customer ID               str
+Country                   str
+Sales                 float64
+2026-05-20 14:59:34 - root - INFO -   Null counts      :
+Invoice        0
+StockCode      0
+Description    0
+Quantity       0
+InvoiceDate    0
+Price          0
+Customer ID    0
+Country        0
+Sales          0
+2026-05-20 14:59:34 - root - INFO -   Unique customers : 4335
+2026-05-20 14:59:34 - root - INFO -   Date range       : 2010-12-01 → 2011-12-09
+2026-05-20 14:59:34 - root - INFO -  STEP 2/5: Feature engineering
+2026-05-20 14:59:34 - src.feature_engineering - INFO - Featutes engieering started
+2026-05-20 14:59:34 - src.feature_engineering - INFO -  All values are positive
+2026-05-20 14:59:34 - src.feature_engineering - INFO - Computing snapshot date
+2026-05-20 14:59:34 - src.feature_engineering - INFO - Aggregating RFM features per customer
+2026-05-20 14:59:34 - src.feature_engineering - INFO - RFM table shape: 4335 customers x 4 columns
+2026-05-20 14:59:34 - src.feature_engineering - INFO - aggregation validation
+2026-05-20 14:59:34 - root - ERROR - unexpected error during data loading: "None of [Index(['Recency', 'Frequency', 'Monetary'], dtype='str')] are in the [columns]"
+2026-05-20 15:08:28 - src.logger - INFO - Logger initialised
+2026-05-20 15:08:28 - src.logger - INFO -   Level    : INFO
+2026-05-20 15:08:28 - src.logger - INFO -   Log file : C:\Desktop\Online retail UnsML k-mean analysis\logs/pipeline.log
+2026-05-20 15:08:28 - src.logger - INFO -   Terminal : colour enabled
+2026-05-20 15:08:28 - src.logger - INFO -   Rotation : 5MB × 3 backups
+2026-05-20 15:08:28 - src.logger - INFO - ============================================================
+2026-05-20 15:08:28 - root - INFO - Logger test started
+2026-05-20 15:08:28 - root - INFO - INFO — normal pipeline progress
+2026-05-20 15:08:28 - root - WARNING - WARNING — something unexpected
+2026-05-20 15:08:28 - root - ERROR - ERROR — something broke
+2026-05-20 15:08:28 - root - INFO -  STEP 1/3: Loading data
+2026-05-20 15:08:28 - root - INFO -  STEP 2/3: Training model
+2026-05-20 15:08:28 - root - INFO -  STEP 3/3: Saving outputs
+2026-05-20 15:08:28 - root - INFO -  Logger test complete
+2026-05-20 15:08:28 - root - INFO -  STEP 1/5: loading data
+2026-05-20 15:08:28 - src.data_loader - INFO - Data ingestion start
+2026-05-20 15:08:28 - src.data_loader - INFO - Source: C:\Desktop\Online retail UnsML k-mean analysis\data\raw data\online_retail_II.csv
+2026-05-20 15:08:28 - src.data_loader - INFO - Encoding : utf-8-sig
+2026-05-20 15:08:29 - src.data_loader - INFO - Data validation
+2026-05-20 15:08:29 - src.data_loader - INFO - Parsing InvoiceDate with format %d/%m/%Y %H:%M
+2026-05-20 15:08:29 - src.data_loader - INFO - After date parsing: 541910 rows remain (0 dropped)
+2026-05-20 15:08:29 - src.data_loader - INFO - Filtering invoice prefixes: ['C', 'A']
+2026-05-20 15:08:29 - src.data_loader - INFO - Removed 9291 rows with invalid invoice prefixes 
+2026-05-20 15:08:29 - src.data_loader - INFO -  Filtering invalid stockcode; ['POST', 'DOT', 'C2', 'DCGS', 'S', 'M', 'm', 'D']
+2026-05-20 15:08:29 - src.data_loader - INFO - Removed 2312 rows with invalid stockcodes
+2026-05-20 15:08:29 - src.data_loader - INFO - removing null Customer ID
+2026-05-20 15:08:29 - src.data_loader - INFO -  Removed 133921 rows with null Customer ID
+2026-05-20 15:08:29 - src.data_loader - INFO -  Remove non positive Quantity 
+2026-05-20 15:08:29 - src.data_loader - INFO - Removed 0 rows with Quantity <= 0 
+2026-05-20 15:08:29 - src.data_loader - INFO -  Filter non positive Price
+2026-05-20 15:08:29 - src.data_loader - INFO - Removed 34 rows with Price <= 0 
+2026-05-20 15:08:29 - src.data_loader - INFO - Remove duplicate rows
+2026-05-20 15:08:29 - src.data_loader - INFO - Removed 5187 exact duplicate rows
+2026-05-20 15:08:29 - src.data_loader - INFO -  standardise Customer ID format
+2026-05-20 15:08:29 - src.data_loader - INFO - Customer ID standardised to clean string format
+2026-05-20 15:08:29 - src.data_loader - INFO - Computing Sales = Quantity × Price...
+2026-05-20 15:08:29 - src.data_loader - INFO - Sales column created — 
+2026-05-20 15:08:29 - src.data_loader - INFO - Sales guard passed — all Sales values are positive
+2026-05-20 15:08:29 - src.data_loader - INFO - Data loading complete
+2026-05-20 15:08:29 - root - INFO - Running post-load sanity check
+2026-05-20 15:08:29 - root - INFO -   Shape            : (391165, 9)
+2026-05-20 15:08:29 - root - INFO -   Columns          : ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Price', 'Customer ID', 'Country', 'Sales']
+2026-05-20 15:08:29 - root - INFO -   Dtypes           :
+Invoice                   str
+StockCode                 str
+Description               str
+Quantity                int64
+InvoiceDate    datetime64[us]
+Price                 float64
+Customer ID               str
+Country                   str
+Sales                 float64
+2026-05-20 15:08:29 - root - INFO -   Null counts      :
+Invoice        0
+StockCode      0
+Description    0
+Quantity       0
+InvoiceDate    0
+Price          0
+Customer ID    0
+Country        0
+Sales          0
+2026-05-20 15:08:29 - root - INFO -   Unique customers : 4335
+2026-05-20 15:08:29 - root - INFO -   Date range       : 2010-12-01 → 2011-12-09
+2026-05-20 15:08:29 - root - INFO -  STEP 2/5: Feature engineering
+2026-05-20 15:08:29 - src.feature_engineering - INFO - Featutes engieering started
+2026-05-20 15:08:29 - src.feature_engineering - INFO -  All values are positive
+2026-05-20 15:08:29 - src.feature_engineering - INFO - Computing snapshot date
+2026-05-20 15:08:29 - src.feature_engineering - INFO - Aggregating RFM features per customer
+2026-05-20 15:08:29 - src.feature_engineering - INFO - RFM table shape: 4335 customers x 4 columns
+2026-05-20 15:08:29 - src.feature_engineering - INFO - aggregation validation
+2026-05-20 15:08:29 - src.feature_engineering - INFO - Post-aggregation validation passed
+2026-05-20 15:08:29 - src.feature_engineering - INFO - Pre-transform RFM
+2026-05-20 15:08:29 - src.feature_engineering - INFO -  Recency      - min: 1.0 days | max: 374.0 days | mean: 92.7 days
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Frequency    - min: 1 orders | max: 206 orders | mean: 4.2 orders
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Monetary     - min: 3.75 | max: 279138.02 | mean: 2015.55
+2026-05-20 15:08:29 - src.feature_engineering - INFO - Applying log1p transformation to: ['Recency', 'Frequency', 'Monetary']
+2026-05-20 15:08:29 - src.feature_engineering - INFO - Log1p transfromation applied
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Recency        — min: 0.693 | max: 5.927 | mean: 3.832
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Frequency    — min: 0.693 | max: 5.333 | mean: 1.342
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Monetary      — min: 1.558 | max: 12.539 | mean: 6.575
+2026-05-20 15:08:29 - src.feature_engineering - INFO - Post transformation validation
+2026-05-20 15:08:29 - src.feature_engineering - INFO - log transform validation done 
+2026-05-20 15:08:29 - src.feature_engineering - INFO - Computing IQR bounds on: ['Monetary', 'Frequency']
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   method     : IQR (multiplier = 1.5)
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Skipping   : ['Recency'] (Recency outliers stay in clean set)
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Monetary     Q1=   5.721 | Q3=   7.398 | IQR=   1.677 | upper fence=     9.914
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Frequency    Q1=   0.693 | Q3=   1.792 | IQR=   1.099 | upper fence=     3.440
+2026-05-20 15:08:29 - src.feature_engineering - INFO - Detecting outliers...
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Monetary: 42 customers above upper fence
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Frequency: 42 customers above upper fence
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Total flagged : 62 / 4335 customers
+2026-05-20 15:08:29 - src.feature_engineering - INFO - Splitting RFM table into clean and outlier sets...
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Clean set   : 4273 customers → KMeans
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Outlier set : 62 customers → manual labels
+2026-05-20 15:08:29 - src.feature_engineering - INFO - Assigning manual labels to outlier customers...
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Outlier label distribution:
+2026-05-20 15:08:29 - src.feature_engineering - INFO -  Cluster_ID -3 : 22 customers
+2026-05-20 15:08:29 - src.feature_engineering - INFO -  Cluster_ID -2 : 20 customers
+2026-05-20 15:08:29 - src.feature_engineering - INFO -  Cluster_ID -1 : 20 customers
+2026-05-20 15:08:29 - src.feature_engineering - INFO - Feature engineering complete
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Output shape  : 4335 customers × 4 columns
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   RFM columns   : ['Recency', 'Frequency', 'Monetary']
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Log transform : True
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Snapshot date : 2011-12-10
+2026-05-20 15:08:29 - src.feature_engineering - INFO -   Sample (first 3 rows):
+2026-05-20 15:08:29 - src.feature_engineering - INFO -     Customer ID: 12346 | Recency: 5.790 | Frequency: 0.693 | Monetary: 11.254
+2026-05-20 15:08:29 - src.feature_engineering - INFO -     Customer ID: 12347 | Recency: 1.099 | Frequency: 2.079 | Monetary: 8.369
+2026-05-20 15:08:29 - src.feature_engineering - INFO -     Customer ID: 12348 | Recency: 4.331 | Frequency: 1.609 | Monetary: 7.271
+2026-05-20 15:08:29 - root - INFO -  STEP 3/5: KMeans segmentation
+2026-05-20 15:08:29 - src.model - INFO - Kmeans segmentation pipeline started
+2026-05-20 15:08:29 - src.model - INFO -   Clean customers   : 4273
+2026-05-20 15:08:29 - src.model - INFO -   Outlier customers : 62
+2026-05-20 15:08:29 - src.model - INFO -   n_clusters        : 3
+2026-05-20 15:08:29 - src.model - INFO -   RFM columns       : ['Recency', 'Frequency', 'Monetary']
+2026-05-20 15:08:29 - src.model - INFO - Step1: scaling clean customer feature
+2026-05-20 15:08:29 - src.model - INFO - Standard scaling on RFM features
+2026-05-20 15:08:29 - src.model - INFO - step 2: training Kmeans
+2026-05-20 15:08:29 - src.model - INFO - Model training start
+2026-05-20 15:08:29 - src.model - INFO -   n_clusters   : 3
+2026-05-20 15:08:29 - src.model - INFO -   random_state : 42
+2026-05-20 15:08:29 - src.model - INFO -   n_init       : 10
+2026-05-20 15:08:29 - src.model - INFO -   max_iter     : 1000
+2026-05-20 15:08:29 - src.model - INFO -   algorithm    : lloyd
+2026-05-20 15:08:34 - src.model - INFO -  Converged in: 12 iterations
+2026-05-20 15:08:34 - src.model - INFO - inertia      : 4738.0934
+2026-05-20 15:08:34 - src.model - INFO -   Raw cluster sizes:
+2026-05-20 15:08:34 - src.model - INFO -     Cluster 0 : 1700 customers
+2026-05-20 15:08:34 - src.model - INFO -     Cluster 1 : 924 customers
+2026-05-20 15:08:34 - src.model - INFO -     Cluster 2 : 1649 customers
+2026-05-20 15:08:34 - src.model - INFO - Step 3: Assigning KMeans Cluster_IDs to clean customers
+2026-05-20 15:08:34 - src.model - INFO - Step 4: Assigning manual Cluster_IDs to outlier customers
+2026-05-20 15:08:34 - src.model - INFO - Step 5: Merging clean and outlier customer sets
+2026-05-20 15:08:34 - src.model - INFO -   Merged shape: 4335 customers
+2026-05-20 15:08:34 - src.model - INFO - Step 6: Mapping Cluster_IDs to Segment names
+2026-05-20 15:08:34 - src.model - INFO - Segment assignment complete:
+2026-05-20 15:08:34 - src.model - INFO -   [ 0] New Customer      : 1700 customers
+2026-05-20 15:08:34 - src.model - INFO -   [ 2] Dormant           : 1649 customers
+2026-05-20 15:08:34 - src.model - INFO -   [ 1] Key Customer      : 924 customers
+2026-05-20 15:08:34 - src.model - INFO -   [-3] Champion          : 22 customers
+2026-05-20 15:08:34 - src.model - INFO -   [-1] VIP               : 20 customers
+2026-05-20 15:08:34 - src.model - INFO -   [-2] High Frequency    : 20 customers
+2026-05-20 15:08:34 - src.model - INFO - KMeans segmentation pipeline complete
+2026-05-20 15:08:34 - src.model - INFO -   Total customers labelled : 4335
+2026-05-20 15:08:34 - src.model - INFO -   KMeans customers         : 4273
+2026-05-20 15:08:34 - src.model - INFO -   Outlier customers        : 62
+2026-05-20 15:08:34 - src.model - INFO -   Unique segments          : 6

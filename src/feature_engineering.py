@@ -112,23 +112,18 @@ def build_rfm(
 
     # step 3 aggregate RFM per customer 
     log.info("Aggregating RFM features per customer")
+    
+    recency_col     = feature_cfg.rfm_columns[0]
+    frequency_col   = feature_cfg.rfm_columns[1]
+    monetary_col    = feature_cfg.rfm_columns[2]
 
     rfm = (
         df.groupby(data_cfg.customer_id_column)
-        .agg(
-            Recency = (
-                data_cfg.date_column,
-                lambda x: (snapshot_date - x.max()).days
-            ),
-            Frequency=(
-                data_cfg.invoice_column,
-                "nunique"
-            ),
-            Monetary=(
-                data_cfg.sales_column,
-                "sum"
-            ),
-        )
+        .agg(**{
+            recency_col     :(data_cfg.date_column,lambda x: (snapshot_date - x.max()).days),
+            frequency_col   :(data_cfg.invoice_column,"nunique"),
+            monetary_col    :(data_cfg.sales_column,"sum"),
+        })
         .reset_index()
     )
 
@@ -144,7 +139,7 @@ def build_rfm(
     if missing_value.any():
         raise FeatureEngineeringError("missing vlaue found in RFM columns")
     
-    negative_recency = (rfm["Recency"] < 0 ).sum()
+    negative_recency = (rfm[recency_col] < 0 ).sum()
     if negative_recency > 0 : 
         raise FeatureEngineeringError(
             f"{negative_recency} customer have negative Recency\n"
@@ -157,22 +152,22 @@ def build_rfm(
     # Show raw RFM distribution before any transformation
     log.info("Pre-transform RFM")
     log.info(
-            f"  Recency   — "
-        f"min: {rfm['Recency'].min():.1f} days | "
-        f"max: {rfm['Recency'].max():.1f} days | "
-        f"mean: {rfm['Recency'].mean():.1f} days"
+            f" {recency_col:<12} - "
+        f"min: {rfm[recency_col].min():.1f} days | "
+        f"max: {rfm[recency_col].max():.1f} days | "
+        f"mean: {rfm[recency_col].mean():.1f} days"
     )
     log.info(
-        f"  Frequency — "
-        f"min: {rfm['Frequency'].min():.0f} orders | "
-        f"max: {rfm['Frequency'].max():.0f} orders | "
-        f"mean: {rfm['Frequency'].mean():.1f} orders"
+        f"  {frequency_col:<12} - "
+        f"min: {rfm[frequency_col].min():.0f} orders | "
+        f"max: {rfm[frequency_col].max():.0f} orders | "
+        f"mean: {rfm[frequency_col].mean():.1f} orders"
     )
     log.info(
-        f"  Monetary  — "
-        f"min: {rfm['Monetary'].min():.2f} | "
-        f"max: {rfm['Monetary'].max():.2f} | "
-        f"mean: {rfm['Monetary'].mean():.2f}"
+        f"  {monetary_col:<12} - "
+        f"min: {rfm[monetary_col].min():.2f} | "
+        f"max: {rfm[monetary_col].max():.2f} | "
+        f"mean: {rfm[monetary_col].mean():.2f}"
     )
 
     # Log1 transformation = compress right-skewed distribution
@@ -184,22 +179,22 @@ def build_rfm(
 
         log.info("Log1p transfromation applied")
         log.info(
-            f"  Recency   — "
-            f"min: {rfm['Recency'].min():.3f} | "
-            f"max: {rfm['Recency'].max():.3f} | "
-            f"mean: {rfm['Recency'].mean():.3f}"
+            f"  {recency_col:<12}   — "
+            f"min: {rfm[recency_col].min():.3f} | "
+            f"max: {rfm[recency_col].max():.3f} | "
+            f"mean: {rfm[recency_col].mean():.3f}"
         )
         log.info(
-            f"  Frequency — "
-            f"min: {rfm['Frequency'].min():.3f} | "
-            f"max: {rfm['Frequency'].max():.3f} | "
-            f"mean: {rfm['Frequency'].mean():.3f}"
+            f"  {frequency_col:<12} — "
+            f"min: {rfm[frequency_col].min():.3f} | "
+            f"max: {rfm[frequency_col].max():.3f} | "
+            f"mean: {rfm[frequency_col].mean():.3f}"
         )
         log.info(
-            f"  Monetary  — "
-            f"min: {rfm['Monetary'].min():.3f} | "
-            f"max: {rfm['Monetary'].max():.3f} | "
-            f"mean: {rfm['Monetary'].mean():.3f}"
+            f"  {monetary_col:<12}  — "
+            f"min: {rfm[monetary_col].min():.3f} | "
+            f"max: {rfm[monetary_col].max():.3f} | "
+            f"mean: {rfm[monetary_col].mean():.3f}"
         )
 
     else:
@@ -287,9 +282,9 @@ def build_rfm(
     for _, row in rfm.head(3).iterrows():
         log.info(
             f"    {data_cfg.customer_id_column}: {row[data_cfg.customer_id_column]} | "
-            f"Recency: {row['Recency']:.3f} | "
-            f"Frequency: {row['Frequency']:.3f} | "
-            f"Monetary: {row['Monetary']:.3f}"
+            f"Recency: {row[recency_col]:.3f} | "
+            f"Frequency: {row[frequency_col]:.3f} | "
+            f"Monetary: {row[monetary_col]:.3f}"
         )
 
 

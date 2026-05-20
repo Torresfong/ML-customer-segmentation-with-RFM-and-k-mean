@@ -45,6 +45,10 @@ features:
 
   filter_positive_sales: true # filter out customers with zero or negative total sales
 
+  cluster_id_column: "Cluster_ID"
+
+  segment_column: "Segment"
+
 outliers: # outlier detection and handling settings for two stages segmentation decision.
   method: "IQR"
   iqr_multiplier: 1.5

@@ -4,7 +4,7 @@
 import yaml 
 import os 
 from dataclasses import dataclass
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Literal
 from src.exceptional import ConfigError
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,6 +34,8 @@ class FeatureConfig:
     log_transform:          bool
     recency_offset_days:    int
     filter_positive_sales:  bool
+    cluster_id_column:      str
+    segment_column:         str
 
 @dataclass
 class OutlierConfig:
@@ -50,7 +52,7 @@ class ModelConfig:
     random_state: int
     n_init      : int
     max_iter    : int
-    algorithm   : str
+    algorithm   : Literal["lloyd","elkan","auto","full"]
     k_search_min: int
     k_search_max: int
 
@@ -202,6 +204,8 @@ def _build_config(raw: dict) -> AppConfig:
         log_transform         = raw["features"]["log_transform"],
         recency_offset_days   = raw["features"]["recency_offset_days"],
         filter_positive_sales = raw["features"]["filter_positive_sales"],
+        cluster_id_column     = raw["features"]["cluster_id_column"],
+        segment_column        = raw["features"]["segment_column"],
     ),
 
     outliers = OutlierConfig(

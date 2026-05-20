@@ -1,9 +1,10 @@
 from src.config_loader import load_config
-from src.exceptional import ConfigError,DataValidationError,FeatureEngineeringError
+from src.exceptional import ConfigError,DataValidationError,FeatureEngineeringError,ModelError
 from src.logger import setup_logging, get_logger, log_step
 import sys
 from src.data_loader import data_ingestion 
 from src.feature_engineering import build_rfm
+from src.model import run_train_segment
 
 def main():
     try: 
@@ -74,6 +75,19 @@ def main():
     except Exception as e:
         log.error(f"unexpected error during data loading: {e}")
         raise   
-
+    log_step(log, 3, 5, "KMeans segmentation")
+    try:
+        rfm_labeled, kmeans_model, scaler, X_scaled = run_train_segment(
+            rfm_clean      = rfm_clean,
+            rfm_outlier    = rfm_outlier,
+            outlier_labels = outlier_labels,
+            cfg            = cfg,
+        )
+    except ModelError as e:
+        log.error(f"Segmentation failed: {e}")
+        sys.exit(1)
+    except Exception as e:
+        log.error(f"Unexpected error during segmentation: {e}")
+        raise
 if __name__ == "__main__":
     main()
